@@ -1,0 +1,14 @@
+---
+import Tags from './Tags.astro';
+import { formatDate } from '../utils';
+
+const { post, heading: Heading = 'h2' } = Astro.props;
+---
+<article class="articulo">
+  <time class="datos" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+  <div>
+    <Heading class="entrada-titulo"><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+    <p class="entrada-texto">{post.data.description}</p>
+    <Tags tags={post.data.tags} />
+  </div>
+</article>

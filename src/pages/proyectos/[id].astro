@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import EntryLayout from '../../layouts/EntryLayout.astro';
+import { formatDate, getProjects } from '../../utils';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, description, date, area, status, tags, repo, demo } = project.data;
+const { Content, headings } = await render(project);
+---
+<EntryLayout
+  title={title}
+  description={description}
+  tags={tags}
+  headings={headings}
+  estado={status}
+  sectionHref="/proyectos/"
+  backLabel="Todos los proyectos"
+>
+  <Fragment slot="meta">
+    <span class="estado" data-estado={status}>{status}</span>
+    <span>{area}</span>
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  </Fragment>
+  <Fragment slot="actions">
+    {(repo || demo) && (
+      <div class="acciones">
+        {repo && <a class="boton" href={repo} target="_blank" rel="noreferrer">Ver código</a>}
+        {demo && <a class="boton boton-suave" href={demo} target="_blank" rel="noreferrer">Ver demo</a>}
+      </div>
+    )}
+  </Fragment>
+  <Content />
+</EntryLayout>

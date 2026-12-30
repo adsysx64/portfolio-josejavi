@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Huella from '../components/Huella.astro';
+import { SITE } from '../config';
+---
+<BaseLayout title={`Página no encontrada | ${SITE.name}`} description="La página que buscas no existe.">
+  <div class="shell pagina">
+    <h1 class="titulo">Página no encontrada</h1>
+    <Huella texto="404" estado="Planificado" class="huella-grande" />
+    <p class="entradilla">La dirección no existe o el contenido ha cambiado de sitio.</p>
+    <p class="acciones">
+      <a class="boton" href="/">Volver al inicio</a>
+      <a class="boton boton-suave" href="/proyectos/">Ver proyectos</a>
+    </p>
+  </div>
+</BaseLayout>

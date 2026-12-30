@@ -1,0 +1,17 @@
+---
+// Listados: blog y proyectos.
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../config';
+
+const { title, description, empty = false, emptyText } = Astro.props;
+---
+<BaseLayout title={`${title} | ${SITE.name}`} description={description}>
+  <div class="shell pagina">
+    <h1 class="titulo">{title}</h1>
+    <p class="entradilla">{description}</p>
+    <slot name="nota" />
+    <div class="lista">
+      {empty ? <p class="entrada-texto">{emptyText}</p> : <slot />}
+    </div>
+  </div>
+</BaseLayout>

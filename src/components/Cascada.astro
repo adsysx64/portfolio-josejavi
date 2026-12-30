@@ -1,0 +1,26 @@
+---
+const { nombre, titulo } = Astro.props; // nombre: dos líneas separadas por "|"
+const marcas = Array.from({ length: 21 }, (_, i) => 88 + i); // dial de FM, de 88 a 108 MHz
+---
+<div class="dial" aria-hidden="true">
+  <div class="shell">
+    <div class="dial-escala">
+      {marcas.map((mhz, i) => (
+        <span class:list={['dial-marca', i % 5 === 0 && 'dial-mayor']} style={`left:${i * 5}%`}>
+          {i % 5 === 0 && <b>{mhz === 88 && 'FM '}{mhz}{mhz === 108 && ' MHz'}</b>}
+        </span>
+      ))}
+      <i class="dial-aguja"></i>
+    </div>
+  </div>
+</div>
+<div class="cascada" data-cascada data-nombre={nombre}>
+  <canvas aria-hidden="true"></canvas>
+  <div class="shell cascada-guia"><div data-guia></div></div>
+  <h1 class="shell">{titulo}</h1>
+</div>
+<p class="shell cascada-pie">Así se ve la radio en la pantalla de un ordenador: el azul es ruido y el amarillo, una señal. Esta lleva mi nombre.</p>
+<noscript><style is:inline>.cascada h1 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; }</style></noscript>
+<script>
+  import '../scripts/cascada';
+</script>

@@ -1,0 +1,15 @@
+---
+import ListLayout from '../../layouts/ListLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../utils';
+
+const posts = await getPosts();
+---
+<ListLayout
+  title="Blog"
+  description="Guías, laboratorios y apuntes. Documentación práctica de lo que aprendo y construyo, sea del tema que sea."
+  empty={posts.length === 0}
+  emptyText="Aún no hay artículos. Las próximas guías y notas técnicas aparecerán aquí."
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</ListLayout>

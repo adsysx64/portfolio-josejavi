@@ -1,0 +1,9 @@
+---
+// Las iniciales JJGM en binario. Es el mismo dibujo que public/favicon.svg.
+const columnas = [...'JJGM'].map((letra) => letra.charCodeAt(0).toString(2).padStart(8, '0'));
+---
+<svg class="marca" viewBox="0 0 38 78" aria-hidden="true">
+  {columnas.map((bits, x) => [...bits].map((bit, y) => (
+    <rect class={bit === '1' ? 'uno' : 'cero'} x={x * 10} y={y * 10} width="8" height="8" />
+  )))}
+</svg>

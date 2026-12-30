@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import EntryLayout from '../../layouts/EntryLayout.astro';
+import { formatDate, getPosts } from '../../utils';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+<EntryLayout
+  title={post.data.title}
+  description={post.data.description}
+  tags={post.data.tags}
+  headings={headings}
+  sectionHref="/blog/"
+  backLabel="Todos los artículos"
+>
+  <Fragment slot="meta">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    <span>{post.data.author}</span>
+  </Fragment>
+  <Content />
+</EntryLayout>

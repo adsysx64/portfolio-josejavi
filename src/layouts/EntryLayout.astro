@@ -1,0 +1,37 @@
+---
+// Página de detalle: artículos del blog y proyectos.
+import BaseLayout from './BaseLayout.astro';
+import Huella from '../components/Huella.astro';
+import Tags from '../components/Tags.astro';
+import { SITE } from '../config';
+
+const { title, description, tags, headings = [], estado, sectionHref, backLabel } = Astro.props;
+const toc = headings.filter((h: { depth: number }) => h.depth === 2);
+---
+<BaseLayout title={`${title} | ${SITE.name}`} description={description}>
+  <article class="shell pagina">
+    <header>
+      <a class="volver" href={sectionHref}>{backLabel}</a>
+      <h1 class="titulo">{title}</h1>
+      <Huella texto={title} estado={estado} class="huella-grande" />
+      <p class="entradilla">{description}</p>
+      <div class="datos"><slot name="meta" /></div>
+      <Tags tags={tags} />
+      <slot name="actions" />
+    </header>
+
+    <div class="cuerpo">
+      <div class="prose-tech"><slot /></div>
+      {toc.length > 1 && (
+        <aside>
+          <nav aria-labelledby="indice">
+            <p id="indice">En esta página</p>
+            <ul>
+              {toc.map((h: { slug: string; text: string }) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ul>
+          </nav>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>

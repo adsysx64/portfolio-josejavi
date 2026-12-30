@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Marca from '../components/Marca.astro';
+import { SITE } from '../config';
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const links = [
+  { href: '/proyectos/', label: 'Proyectos' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/#contacto', label: 'Contacto' },
+].map((link) => ({ ...link, current: path.startsWith(link.href) ? ('true' as const) : undefined }));
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e1758" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/fira-sans-extrabold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-sans-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="cabecera">
+      <nav class="shell" aria-label="Principal">
+        <a href="/" class="firma"><Marca />{SITE.shortName}</a>
+        <div class="enlaces">
+          {links.map((link) => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+        </div>
+        <details id="menu">
+          <summary>Menú</summary>
+          <div class="menu-panel">
+            {links.map((link) => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="shell">
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+        <span class="pie-enlaces">
+          {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+          <a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a>
+        </span>
+      </div>
+    </footer>
+    <script>
+      // Cierra el menú móvil al elegir una sección.
+      const menu = document.getElementById('menu') as HTMLDetailsElement;
+      menu.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('a')) menu.open = false;
+      });
+    </script>
+  </body>
+</html>

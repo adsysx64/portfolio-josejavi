@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cascada from '../components/Cascada.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config';
+import { getPosts, getProjects } from '../utils';
+
+const projects = (await getProjects()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 2);
+const stack = [
+  ['Sistemas', 'Windows, Windows Server, Linux'],
+  ['Virtualización', 'vCenter de VMware, máquinas virtuales, Docker'],
+  ['Nube', 'Microsoft Azure, Amazon Web Services (AWS)'],
+  ['Redes', 'Redes informáticas, virtualización de redes, cortafuegos'],
+  ['Seguridad', 'Wazuh, cortafuegos de aplicaciones web, antivirus, análisis forense digital'],
+  ['Monitorización', 'Grafana, Icinga'],
+  ['Datos y web', 'Oracle Database, SQL, PHP, HTML, CSS'],
+  ['Soporte', 'Jira Service Desk, instalación de software'],
+  ['Hardware', 'Montaje, mantenimiento, reparación y reacondicionado'],
+  ['Electrónica', 'Electrónica digital, seguridad electrónica, instalaciones eléctricas'],
+  ['Radio', 'Radiocomunicaciones, instalaciones de telecomunicaciones'],
+];
+---
+<BaseLayout>
+  <Cascada nombre="José Javier|García Márquez" titulo={SITE.name} />
+
+  <section class="shell presentacion">
+    <div>
+      <p class="frase">Construyo laboratorios, los protejo y documento lo que aprendo.</p>
+      <p class="acciones">
+        <a href="/proyectos/" class="boton">Ver proyectos</a>
+        <a href="/blog/" class="boton boton-suave">Leer el blog</a>
+      </p>
+    </div>
+    <dl class="ficha">
+      <div><dt>Sobre todo</dt><dd>Sistemas, redes y ciberseguridad</dd></div>
+      <div><dt>También</dt><dd>Radio, hacking y cualquier otra cosa que me dé por investigar</dd></div>
+      <div><dt>Ahora</dt><dd>Construir un laboratorio y convertir cada paso en proyectos reproducibles</dd></div>
+      <div><dt>Desde</dt><dd>Zaragoza</dd></div>
+    </dl>
+  </section>
+
+  <section id="proyectos" class="shell seccion">
+    <div class="seccion-cabecera"><h2 class="subtitulo">Últimos proyectos</h2><a href="/proyectos/">Todos los proyectos</a></div>
+    <div class="lista">
+      {projects.map((project) => <ProjectCard project={project} heading="h3" />)}
+      {projects.length === 0 && <p class="entrada-texto">Próximamente, nuevos proyectos.</p>}
+    </div>
+  </section>
+
+  <section id="blog" class="shell seccion">
+    <div class="seccion-cabecera"><h2 class="subtitulo">Notas y artículos</h2><a href="/blog/">Todos los artículos</a></div>
+    <div class="lista">
+      {posts.map((post) => <PostCard post={post} heading="h3" />)}
+      {posts.length === 0 && <p class="entrada-texto">Próximamente, nuevos artículos.</p>}
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="shell seccion dos-columnas">
+    <div>
+      <h2 class="subtitulo">Sobre mí</h2>
+      <p class="parrafo">Me gusta llevar la teoría a la práctica: configurar routers y servicios de red, desplegar sistemas en entornos virtuales y ponerlos a prueba para entender cómo funcionan y cómo protegerlos.</p>
+      <p class="parrafo">Me he formado en instalaciones de telecomunicaciones, administración de sistemas informáticos en red y ciberseguridad. Por eso me muevo tanto entre servidores y alertas como entre cables, placas y equipos de radio.</p>
+      <p class="parrafo">Tengo la microcredencial en Fundamentos y Aplicaciones del Análisis Forense Digital, CCNA: Introduction to Networks, IT Essentials y ECDL.</p>
+      <p class="parrafo">Aquí recojo los laboratorios y experimentos que voy haciendo, también cuando se salen de esas áreas.</p>
+    </div>
+    <dl class="ficha">
+      {stack.map(([name, desc]) => <div><dt>{name}</dt><dd>{desc}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="contacto" class="shell seccion">
+    <h2 class="subtitulo">¿Hablamos de tecnología?</h2>
+    <p class="parrafo">Puedes escribirme por LinkedIn. El código y la evolución de mis proyectos están en GitHub.</p>
+    <p class="acciones">
+      {SITE.email && <a href={`mailto:${SITE.email}`} class="boton">{SITE.email}</a>}
+      {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noreferrer" class="boton">LinkedIn</a>}
+      <a href={SITE.github} target="_blank" rel="noreferrer" class="boton boton-suave">GitHub</a>
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import Huella from './Huella.astro';
+import Tags from './Tags.astro';
+
+const { project, heading: Heading = 'h2' } = Astro.props;
+const { title, description, area, status, tags } = project.data;
+---
+<article class="proyecto">
+  <div>
+    <Heading class="entrada-titulo"><a href={`/proyectos/${project.id}/`}>{title}</a></Heading>
+    <p class="entrada-texto">{description}</p>
+    <Tags tags={tags} />
+  </div>
+  <div class="proyecto-huella">
+    <Huella texto={title} estado={status} />
+    <p class="datos"><span>{area}</span><span class="estado" data-estado={status}>{status}</span></p>
+  </div>
+</article>

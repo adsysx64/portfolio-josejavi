@@ -1,0 +1,16 @@
+---
+import ListLayout from '../../layouts/ListLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../utils';
+
+const projects = await getProjects();
+---
+<ListLayout
+  title="Proyectos"
+  description="Laboratorios, experimentos y proyectos, con su estado y su documentación."
+  empty={projects.length === 0}
+  emptyText="Aún no hay proyectos publicados."
+>
+  <p slot="nota" class="nota">El dibujo de cada proyecto es su título en binario: una columna por letra (dos si lleva tilde). El color indica su estado: <span class="estado" data-estado="Planificado">planificado</span>, <span class="estado" data-estado="En desarrollo">en desarrollo</span> o <span class="estado" data-estado="Completado">completado</span>.</p>
+  {projects.map((project) => <ProjectCard project={project} />)}
+</ListLayout>

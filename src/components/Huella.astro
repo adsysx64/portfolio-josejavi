@@ -1,0 +1,27 @@
+---
+// Huella de una entrada: su título en binario (UTF-8).
+// Una columna por byte y una fila por bit, con el bit más alto arriba.
+const { texto, estado = 'Completado', class: clase } = Astro.props;
+
+const bytes = [...new TextEncoder().encode(texto)];
+const letras = [...texto].flatMap((letra) => Array(new TextEncoder().encode(letra).length).fill(letra));
+const columnas = bytes.map((byte, x) => ({
+  x,
+  bits: byte.toString(2).padStart(8, '0'),
+  letra: letras[x] === ' ' ? 'espacio' : letras[x],
+}));
+---
+<svg
+  class:list={['huella', clase]}
+  data-estado={estado}
+  viewBox={`0 0 ${bytes.length * 10 - 2} 78`}
+  style={`--columnas:${bytes.length}`}
+  aria-hidden="true"
+>
+  {columnas.map(({ x, bits, letra }) => (
+    <g transform={`translate(${x * 10})`}>
+      <title>{`${letra} = ${bits}`}</title>
+      {[...bits].map((bit, y) => <rect class={bit === '1' ? 'uno' : 'cero'} y={y * 10} width="8" height="8" />)}
+    </g>
+  ))}
+</svg>
